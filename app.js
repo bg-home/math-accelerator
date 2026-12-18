@@ -1200,7 +1200,10 @@ function checkAnswer() {
     correct,
 
     difficulty:
-      question.difficulty
+      question.difficulty,
+
+    explanation:
+      question.explanation
   });
 
   if (correct) {
