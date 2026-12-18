@@ -8,6 +8,8 @@ module.exports = async function handler(req, res) {
   try {
     const {
       test,
+      subject: reportSubject,
+      mathSummary,
       studentName = "Student",
       session,
       readiness,
@@ -34,21 +36,24 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    const isReading = reportSubject === "reading";
+    const subjectName = isReading ? "Reading" : "Math";
+    const applicationName = "Academic Accelerator";
     let subject;
     let text;
 
     if (test) {
-      subject = `Math Accelerator — Test Email`;
+      subject = `Academic Accelerator — Test Email`;
 
       text = `
-Math Accelerator Email Test
+Academic Accelerator Email Test
 
 The Gmail email connection is working correctly.
 
 Student: ${studentName}
 Current readiness: ${readiness ?? 0}%
 
-This is a test message from Math Accelerator.
+This is a test message from Academic Accelerator.
       `.trim();
 
     } else if (session) {
@@ -97,10 +102,10 @@ This is a test message from Math Accelerator.
       const minutes = Math.floor((session.seconds || 0) / 60);
       const seconds = (session.seconds || 0) % 60;
 
-      subject = `${studentName} — Math Practice Report — ${percentage}%`;
+      subject = `${studentName} — ${subjectName} Practice Report — ${percentage}%`;
 
       text = `
-MATH PRACTICE REPORT
+${subjectName.toUpperCase()} PRACTICE REPORT
 
 Student: ${studentName}
 
@@ -109,7 +114,7 @@ Score: ${score}/${total}
 Percentage: ${percentage}%
 First-attempt correct: ${session.firstAttempt || 0}/${total}
 Practice time: ${minutes}:${String(seconds).padStart(2, "0")}
-Accelerated Math Readiness: ${readiness ?? session.readiness ?? 0}%
+${isReading ? `Estimated grade-band level: ${session.endLevel ?? "Not available"} (practice only, not a MAP RIT score)\nReading mastery accuracy (sufficient evidence): ${readiness == null ? "Building evidence" : readiness + "%"}\nMath sessions: ${mathSummary?.sessions ?? 0} · Math readiness: ${mathSummary?.readiness ?? 0}%` : `Accelerated Math Readiness: ${readiness ?? session.readiness ?? 0}%`}
 
 SKILL PERFORMANCE
 ${skillLines || "No skill data available."}
@@ -120,7 +125,7 @@ ${missed || "None — perfect session."}
 OVERALL SKILL MASTERY
 ${masteryLines || "No mastery data available."}
 
-Math Accelerator automatically adjusts future practice based on performance.
+Academic Accelerator automatically adjusts future practice based on performance.
       `.trim();
 
     } else {
@@ -137,7 +142,7 @@ No completed practice session is available yet.
     }
 
     await transporter.sendMail({
-      from: `"Math Accelerator" <${process.env.GMAIL_USER}>`,
+      from: `"${applicationName}" <${process.env.GMAIL_USER}>`,
       to: recipients.join(", "),
       subject,
       text
@@ -156,3 +161,4 @@ No completed practice session is available yet.
     });
   }
 };
+

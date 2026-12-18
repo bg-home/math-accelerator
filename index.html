@@ -3,19 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Math Accelerator</title>
+  <title>Academic Accelerator</title>
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./academic.css" />
 </head>
 
 <body>
 
   <main class="app-shell">
 
+    <section id="academicView" class="view">
+      <header class="academic-header">
+        <div class="eyebrow">Academic Accelerator</div>
+        <h1>Ready to learn?</h1>
+        <p class="muted">Choose a subject and build your skills, one question at a time.</p>
+        <button class="secondary" id="academicParentBtn">Parent Dashboard</button>
+      </header>
+      <div class="subject-grid">
+        <article class="subject-card math-subject">
+          <div class="subject-icon" aria-hidden="true">＋</div>
+          <h2>Math</h2><p>Build number sense, problem-solving and accelerated math readiness.</p>
+          <div class="subject-summary" id="academicMathSummary"></div>
+          <button id="academicMathBtn" class="primary">Open Math</button>
+        </article>
+        <article class="subject-card reading-subject">
+          <div class="subject-icon" aria-hidden="true">Aa</div>
+          <h2>Reading</h2><p>Explore stories, find evidence and understand new words.</p>
+          <div class="subject-summary" id="academicReadingSummary"></div>
+          <button id="academicReadingBtn" class="primary reading-primary">Open Reading</button>
+        </article>
+      </div>
+    </section>
+    <section id="readingHomeView" class="view reading-view"></section>
+    <section id="readingQuizView" class="view reading-view"></section>
+    <section id="readingResultsView" class="view reading-view"></section>
+
+
     <!-- HOME -->
     <section id="homeView" class="view active">
 
       <header class="hero">
         <div>
+          <button id="mathAcademicBack" class="ghost" type="button">← All subjects</button>
           <div class="eyebrow">Math Accelerator</div>
           <h1>Build toward accelerated math</h1>
           <p class="muted">
@@ -228,7 +257,7 @@
           </div>
 
           <h1>
-            Progress Overview
+            Academic Progress
           </h1>
         </div>
 
@@ -241,28 +270,28 @@
       <section class="summary-grid">
 
         <div class="card metric-card">
-          <span>Readiness</span>
+          <span>Math readiness</span>
           <strong id="dashReadiness">
             0%
           </strong>
         </div>
 
         <div class="card metric-card">
-          <span>Sessions</span>
+          <span>Math sessions</span>
           <strong id="dashSessions">
             0
           </strong>
         </div>
 
         <div class="card metric-card">
-          <span>Average Score</span>
+          <span>Math average</span>
           <strong id="dashAverage">
             0%
           </strong>
         </div>
 
         <div class="card metric-card">
-          <span>Questions</span>
+          <span>Math questions</span>
           <strong id="dashQuestions">
             0
           </strong>
@@ -312,26 +341,27 @@
       </section>
 
       <section class="card">
-        <h2>Skill Mastery</h2>
+        <h2>Math skill mastery</h2>
         <div id="dashSkills"></div>
       </section>
 
       <section class="card">
-        <h2>Practice History</h2>
+        <h2>Math practice history</h2>
         <div id="sessionHistory"></div>
       </section>
 
+      <div id="readingParentPanel"></div>
       <section class="card danger-zone">
 
-        <h2>Reset Progress</h2>
+        <h2>Reset Math Progress</h2>
 
         <p class="muted">
-          This permanently deletes locally stored practice history
+          This permanently deletes locally stored math practice history
           and skill mastery data on this device.
         </p>
 
         <button id="resetBtn" class="danger">
-          Delete Practice History
+          Delete Math Practice History
         </button>
 
       </section>
@@ -341,6 +371,10 @@
   </main>
 
   <script src="./app.js?v=5"></script>
+  <script src="./reading-bank.js"></script>
+  <script src="./reading-engine.js"></script>
+  <script src="./academic.js"></script>
 
 </body>
 </html>
+
