@@ -1,0 +1,49 @@
+.academic-header{position:relative;padding:36px 0 22px}
+.academic-header h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.04em;margin-bottom:4px}
+.academic-header p{max-width:530px;font-size:17px}
+.academic-header .secondary{position:absolute;right:0;top:37px}
+.subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.subject-card{border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:30px;display:flex;flex-direction:column;align-items:flex-start;min-height:320px}
+.subject-card h2{font-size:32px;margin:14px 0 0}
+.subject-card p{color:var(--muted);margin:10px 0 24px;min-height:52px}
+.subject-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;font-size:29px;font-weight:800;background:#eaf0ff;color:#3659e3}
+.reading-subject .subject-icon{background:#e1f4e9;color:#22744f}
+.subject-summary{font-size:14px;line-height:1.5;padding:13px 0;border-top:1px solid var(--line);width:100%;margin-top:auto;color:var(--muted)}
+.subject-card button{width:100%;margin-top:10px;min-height:48px}
+.reading-primary{background:#22744f!important;color:white!important}
+.reading-view .eyebrow,.reading-view .skill-tag{color:#22744f}
+.reading-view .progress div{background:#22744f}
+.reading-modes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.reading-modes .card{margin:0;display:flex;flex-direction:column;align-items:flex-start}
+.reading-modes .card p{flex:1}
+.reading-modes .card button{width:100%;min-height:48px}
+.reading-target{margin-top:18px}
+.reading-target select{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid #d7dce5;margin:8px 0 14px;background:white}
+.reading-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:16px}
+.passage{font-family:Georgia,serif;font-size:19px;line-height:1.65;white-space:pre-line}
+.passage h2{font-family:Inter,system-ui,sans-serif;font-size:27px;line-height:1.2}
+.passage p{margin:14px 0}
+.reading-question h2{font-size:23px;line-height:1.4;margin:8px 0 20px}
+.reading-option{display:flex;flex-direction:row;align-items:flex-start;gap:12px;font-size:17px;line-height:1.4;border:1px solid #d7dce5;border-radius:12px;padding:14px;margin:9px 0;cursor:pointer}
+.reading-option:has(input:checked){background:#e7f5ec;border-color:#22744f}
+.reading-option input{width:20px;height:20px;flex-shrink:0;accent-color:#22744f;margin:2px 0}
+.reading-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.reading-actions button{min-height:46px}
+.reading-table{border-collapse:collapse;width:100%;font:14px/1.5 Inter,system-ui,sans-serif;margin-top:16px;white-space:normal}
+.reading-table caption{text-align:left;font-weight:700;margin-bottom:6px}
+.reading-table th,.reading-table td{padding:8px;border:1px solid #d7e5dd;text-align:left;vertical-align:top}
+.reading-table th{background:#e8f4ed}
+.reading-answer-feedback{border-left:4px solid #22744f;background:#eef8f1;padding:12px;line-height:1.5;margin-top:14px}
+.reading-answer-feedback.incorrect{border-color:#b45309;background:#fff8ed}
+.reading-result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.reading-stat{font-size:14px;color:var(--muted)}
+.reading-stat strong{display:block;font-size:28px;color:var(--text);margin-top:5px}
+.reading-skill{padding:12px 0;border-bottom:1px solid var(--line)}
+.reading-skill:last-child{border-bottom:0}
+.reading-skill strong{display:block}
+.reading-history-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.reading-review details{border-bottom:1px solid var(--line);padding:12px 0}
+.reading-review summary{cursor:pointer;font-weight:700}
+.reading-note{font-size:13px;color:var(--muted);line-height:1.5}
+.reading-view button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:700px){.academic-header{padding-top:16px}.academic-header .secondary{position:static;margin-top:5px}.subject-grid,.reading-modes,.reading-layout{grid-template-columns:1fr}.subject-card{min-height:265px;padding:22px}.subject-card p{min-height:0}.reading-layout{gap:0}.reading-result-grid{grid-template-columns:1fr 1fr}.passage{font-size:18px}.reading-question h2{font-size:21px}.reading-view .card{padding:18px}}
