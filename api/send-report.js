@@ -1,4 +1,5 @@
 const nodemailer = require("nodemailer");
+const { makeReportPdf } = require("../lib/report-pdf");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -41,6 +42,7 @@ module.exports = async function handler(req, res) {
     const applicationName = "Academic Accelerator";
     let subject;
     let text;
+    let skillResults = Object.create(null);
 
     if (test) {
       subject = `Academic Accelerator — Test Email`;
@@ -61,7 +63,7 @@ This is a test message from Academic Accelerator.
       const total = session.total || 25;
       const percentage = Math.round((score / total) * 100);
 
-      const skillResults = {};
+
 
       (session.answers || []).forEach(answer => {
         if (!skillResults[answer.skill]) {
@@ -141,15 +143,26 @@ No completed practice session is available yet.
       `.trim();
     }
 
+    let attachment;
+    try {
+      attachment = await makeReportPdf({studentName, subjectName, session, readiness, mastery, mathSummary, skillResults, test});
+    } catch {
+      // Keep the original text report available even if PDF generation fails.
+      console.error("Unable to generate report PDF.");
+      text += "\n\nPDF attachment could not be generated. Your session results are included above.";
+    }
+
     await transporter.sendMail({
       from: `"${applicationName}" <${process.env.GMAIL_USER}>`,
       to: recipients.join(", "),
       subject,
-      text
+      text,
+      ...(attachment ? { attachments: [attachment] } : {})
     });
 
     return res.status(200).json({
-      success: true
+      success: true,
+      pdfAttached: Boolean(attachment)
     });
 
   } catch (error) {
@@ -161,4 +174,3 @@ No completed practice session is available yet.
     });
   }
 };
-
